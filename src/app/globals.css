@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Base: tipografías y reset fino */
+@layer base {
+  :root { --font-poppins: 'Poppins', system-ui, sans-serif; }
+  html, body { font-family: var(--font-poppins); }
+}
+
+/* Utilities: helpers personalizados */
+@layer utilities {
+  /* Texto con gradiente (usa tu paleta Tailwind) */
+  .gradient-text {
+    @apply bg-gradient-to-r from-primary-pink via-primary-turquoise to-primary-blue bg-clip-text text-transparent;
+  }
+
+  /* Aparición al hacer scroll */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    will-change: opacity, transform;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Borde “neón” para tarjetas de servicio */
+  .service-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 1.5rem; /* 24px */
+    padding: 2px;
+    background: linear-gradient(45deg, #FF4D6D, #40E0D0);
+    pointer-events: none; /* no bloquear clicks */
+    -webkit-mask: 
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    /* Soporte real en WebKit: destination-out */
+    -webkit-mask-composite: destination-out;
+            mask-composite: exclude;
+    opacity: 0;
+    transition: opacity .3s;
+  }
+  .service-card:hover::before { opacity: 1; }
+
+  /* Delays para animaciones (Tailwind no trae animation-delay) */
+  .animation-delay-500  { animation-delay: .5s; }
+  .animation-delay-1000 { animation-delay: 1s; }
+  .animation-delay-1500 { animation-delay: 1.5s; }
+  .animation-delay-2000 { animation-delay: 2s; }
+  .animation-delay-3000 { animation-delay: 3s; }
+
+  /* Accesibilidad: reduce animaciones si el usuario lo pide */
+  @media (prefers-reduced-motion: reduce) {
+    .reveal,
+    .animate-blob,
+    .animate-marquee {
+      animation: none !important;
+      transition: none !important;
+      transform: none !important;
+    }
+  }
+}

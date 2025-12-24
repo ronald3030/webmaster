@@ -1,0 +1,24 @@
+# Robots.txt para Tiffany León Digital Agency
+# https://tiffanyleondigitalagency.com
+
+User-agent: *
+Allow: /
+
+# Permitir acceso a recursos
+Allow: /images/
+Allow: /*.css$
+Allow: /*.js$
+
+# Bloquear áreas privadas (si las hay)
+Disallow: /api/
+Disallow: /_next/
+
+# Sitemap
+Sitemap: https://tiffanyleondigitalagency.com/sitemap.xml
+
+# Crawl-delay para bots menos importantes
+User-agent: AhrefsBot
+Crawl-delay: 10
+
+User-agent: SemrushBot
+Crawl-delay: 10
